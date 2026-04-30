@@ -1,0 +1,239 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f1ea;
+  --panel: #fffdf9;
+  --panel-strong: #efe7d8;
+  --line: #d9cfbe;
+  --text: #1f1b16;
+  --muted: #665f54;
+  --accent: #29665c;
+  --accent-strong: #19453f;
+  --shadow: 0 18px 40px rgba(31, 27, 22, 0.08);
+  --radius: 20px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(41, 102, 92, 0.12), transparent 32%),
+    linear-gradient(180deg, #f8f4ed 0%, var(--bg) 100%);
+  color: var(--text);
+}
+
+.app-shell {
+  width: min(980px, calc(100vw - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+}
+
+.hero,
+.status-bar {
+  background: var(--panel);
+  border: 1px solid rgba(217, 207, 190, 0.7);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.hero {
+  direction: ltr;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  align-items: center;
+}
+
+.eyebrow {
+  margin: 0 0 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+  line-height: 1.1;
+}
+
+.intro {
+  margin-top: 0.35rem;
+  max-width: 44ch;
+  color: var(--muted);
+  line-height: 1.45;
+  font-size: 0.92rem;
+}
+
+.actions-panel {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 220px;
+  padding: 0.75rem;
+  background: var(--panel-strong);
+  border-radius: calc(var(--radius) - 6px);
+}
+
+#fileInput {
+  display: none;
+}
+
+.upload-button,
+#downloadButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0.55rem 0.85rem;
+  border: 0;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 140ms ease, background-color 140ms ease, opacity 140ms ease;
+}
+
+.upload-button {
+  background: var(--accent);
+  color: #fff;
+}
+
+#downloadButton {
+  background: rgba(31, 27, 22, 0.08);
+  color: var(--text);
+}
+
+.upload-button:hover,
+#downloadButton:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+#downloadButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.status-bar {
+  margin-top: 1rem;
+  padding: 0.95rem 1.25rem;
+  color: var(--muted);
+}
+
+.editor-root {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.7rem;
+  font-size: 0.9rem;
+}
+
+.group-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.group-header {
+  padding: 0.6rem 0.8rem;
+  background: rgba(41, 102, 92, 0.08);
+  border-bottom: 1px solid var(--line);
+}
+
+.group-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.group-body {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.75rem;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 180px) 1fr;
+  gap: 0.6rem;
+  align-items: start;
+}
+
+.field-key {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  padding: 0 0.2rem;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.88rem;
+  word-break: break-word;
+}
+
+.field-control,
+.field-control[type="text"],
+.field-control[type="number"],
+.field-control textarea,
+.field-control select {
+  width: 100%;
+}
+
+input.field-control,
+textarea.field-control,
+select.field-control {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+  min-height: 36px;
+  padding: 0.5rem 0.7rem;
+  font: inherit;
+  font-size: 0.88rem;
+}
+
+textarea.field-control {
+  min-height: 72px;
+  resize: vertical;
+}
+
+.field-note {
+  color: var(--muted);
+  font-size: 0.8rem;
+  padding-top: 0.35rem;
+}
+
+.group-card .group-card {
+  background: #fcfbf8;
+}
+
+@media (max-width: 760px) {
+  .app-shell {
+    width: min(100vw - 1rem, 100%);
+    padding-top: 0.5rem;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 0.9rem;
+  }
+
+  .field-row {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+
+  .field-key {
+    min-height: auto;
+  }
+}

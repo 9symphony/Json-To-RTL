@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RTL JSON Editor</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">JSON to RTL</p>
+          <h1>Simple JSON editor</h1>
+          <p class="intro">
+            Upload a JSON file, review it in a right-to-left layout, and edit only
+            the values.
+          </p>
+        </div>
+
+        <div class="actions-panel">
+          <label class="upload-button" for="fileInput">Upload JSON</label>
+          <input id="fileInput" type="file" accept=".json,application/json" />
+          <button id="downloadButton" type="button" disabled>Download edited JSON</button>
+        </div>
+      </section>
+
+      <section class="status-bar" aria-live="polite">
+        <p id="statusMessage">Choose a JSON file to begin.</p>
+      </section>
+
+      <div id="editorRoot" class="editor-root"></div>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
