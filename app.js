@@ -145,7 +145,7 @@ function createInputControl(value, path) {
     return input;
   }
 
-  if (typeof value === "string" && value.includes("\n")) {
+  if (typeof value === "string" && (value.includes("\n") || /<[a-z][\s\S]*?>/i.test(value))) {
     const textarea = document.createElement("textarea");
     textarea.className = "field-control";
     textarea.value = value;
